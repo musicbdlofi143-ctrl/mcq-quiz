@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>প্রাথমিক সহকারী শিক্ষক নিয়োগ পরীক্ষা – MCQ </title>
+<style>
+  body {font-family: Noto Sans Bengali, Arial, sans-serif; background:#f5f5f5; padding:20px;}
+  #mcq-box {max-width:900px; margin:auto;}
+  .question {padding:15px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; background:#fff;}
+  .q-text {font-size:16px; margin-bottom:10px;}
+  .option {border:1px solid #bbb; padding:10px; border-radius:6px; margin-bottom:8px; cursor:pointer; background:#f9f9f9; transition:0.2s;}
+  .option:hover {background:#f0f0f0;}
+  #timer {font-size:18px; font-weight:bold; margin-bottom:20px; text-align:center;}
+  #end-btn {padding:10px 20px; font-size:16px; border:none; border-radius:6px; background:#007bff; color:#fff; cursor:pointer;}
+  #score-box {margin-top:20px; padding:15px; background:#d1ecf1; border-radius:8px; border:1px solid #bee5eb;}
+</style>
+</head>
+<body><div id="mcq-box">
+  <h2 style="text-align:center;margin-bottom:20px;">প্রাথমিক সহকারী শিক্ষক নিয়োগ পরীক্ষা – ২০২৪ (MCQ Practice)</h2>
+  <div id="timer">Time Left: 15:00</div>
+  <div id="questions"></div>
+  <div style="text-align:center;">
+    <button id="end-btn">End Exam</button>
+  </div>
+  <div id="score-box" style="display:none;"></div>
+</div><script>
+// ==================== QUESTIONS ====================
+const QUESTIONS = [
+  {q:"অক্ষরের ক্ষুদ্রতম অংশকে বলা হয়—", options:["ভাব","পদ","বর্য","ধ্বনি"], answer:3},
+  {q:"“চাঁদের মুখ” এর ব্যাসবাক্য—", options:["চাঁদ মুখ তার","চাঁদের তেজ ছড়ানো মুখ","চাঁদের রূপমুখ","চাঁদের উজ্জ্বল দ্যুতি"], answer:2},
+  {q:"চর্যাপদ কোন ছন্দে লেখা?", options:["স্বরবৃত্ত","মিশ্রবৃত্ত","অক্ষরবৃত্ত","মাত্রাবৃত্ত"], answer:3},
+  {q:"‘time is up’ এর বাংলা—", options:["সময় সীমা","মূল্যহীন","সময় আছে","সময় শেষ"], answer:3},
+  {q:"সামহিতোক্ত ওসীয়ার প্রকৃত রচয়িতা—", options:["শামসুর রাহমান","কিসমত আলী","আহমদ শফি","ওসিয়া গাজী"], answer:1},
+  {q:"‘কাক মিদ্রা’ অর্থ—", options:["কপট মিদ্রা","অগভীর সতর্ক মিদ্রা","কার্যকর মিদ্রা","অশান্ত চিন্তা"], answer:1},
+  {q:"কাদের ‘বাসন্ত’ রবীন্দ্রনাথের রচনার অনুসরণে লেখা?", options:["ক্ষুদ্রকা","তাসের দেশ","বসন্ত","কালের রাত্রি"], answer:2},
+  {q:"“কিঞ্চিৎ অর্য” উপন্যাসের রচয়িতা—", options:["আয়না ঘর পাড়া","লোকত ওসিয়া","বনের হাওয়া","আবু জাফর নাসরুল্লাহ"], answer:1},
+  {q:"“মধ্যের আলো ও সন্ধ্যার আলোর মিলন” এক কথায়—", options:["সন্ধ্যাকাল","আলোকছটা","সাঁঝ","গোধূলী"], answer:3},
+  {q:"“যে ভাইধর আছে সেই ঘরে ছাতা”— কোন কারক?", options:["কর্তার কর্মপ্রত্যয়","কর্মকারক প্রত্যয়","কর্মকারক সপ্তমী","কর্তার কারক সপ্তমী"], answer:0},
+  {q:"কোন ক্ষেত্রে বিভক্তি প্রয়োজন?", options:["কারক","সম্বন্ধ","প্রকৃতি","স্বাস"], answer:0},
+  {q:"কোন বানানটি শুদ্ধ?", options:["মশীমথ্মি","মশীমথিমি","মশীমত্রী","মশীমথিমিী"], answer:2},
+  {q:"‘আসায়ের ছাত্রী’ কবিতার লেখক—", options:["আবুল মান্নান","অমিত চক্রবর্তী","আল মাহমুদ","নাসরুর রহমান"], answer:3},
+  {q:"‘অব্যামতি’ এর বিপরীত শব্দ—", options:["প্রাচীন","নবীন","অব্যবচত","কুশল"], answer:0},
+  {q:"“নিম্নমতি” এর প্রতিশব্দ—", options:["ম্লানাক্ষী","সুনরী","নিম্নমতি","তৃণা"], answer:3},
+  {q:"সামহিতের ছায়া মিয়ার জন্মস্থান—", options:["টাঙ্গাইল","পাবনা","ফরিদপুর","কুমিল্লা"], answer:3},
+  {q:"কোনটি কোমলকবিতা?", options:["গালাপ","নাবব","ধাতব","একাঙ্ক"], answer:0},
+  {q:"বাগাম্বার শব্দের সন্ধি—", options:["বাক্ + অম্বর","বাগ + অম্বর","বাক + অম্বর","বাগ + আেম্বর"], answer:0},
+  {q:"“সবকটা তালা খুলে দাও” — গীতিকবির নাম—", options:["আবুল হোসেন","গাজী মাজহারুল আনোয়ার","ফিরোজ আলম বাবু","আহমদ ইমতিয়াজ বুলবুল"], answer:2},
+  {q:"‘নিভৃত সমতা’ এর প্রকৃত অর্থ—", options:["বস্ত্র","আশ্রয়","মিলনস্থল","কৈয়াবচা"], answer:3},
+  {q:"বাগর দেহের কোন অঙ্গ?", options:["স্বরযন্ত্র","ফুসফুস","জিহ্বা","সবগুলো"], answer:3},
+  {q:"‘kindness’ কোন noun?", options:["Proper","Common","Abstract","Material"], answer:2},
+  {q:"Ordinance মানে—", options:["a law","a newspaper","a manuscript","a book"], answer:0},
+  {q:"respond — কোন parts of speech?", options:["noun","adverb","adjective","verb"], answer:3},
+  {q:"সঠিক spelling—", options:["Perliamnet","Parliament","Perlament","Parlamant"], answer:1}
+];
+
+// ==================== TIMER ====================
+let time = 15*60; // 15 min in seconds
+const timerEl = document.getElementById('timer');
+let timerInterval = setInterval(() => {
+  const min = Math.floor(time/60);
+  const sec = time%60;
+  timerEl.textContent = Time Left: ${min}:${sec<10?'0'+sec:sec};
+  if(time<=0) { endExam(); clearInterval(timerInterval); }
+  time--;
+},1000);
+
+// ==================== RENDER QUESTIONS ====================
+const box = document.getElementById("questions");
+let userAnswers = Array(QUESTIONS.length).fill(null);
+
+QUESTIONS.forEach((item, qi) => {
+  const qDiv = document.createElement("div");
+  qDiv.className = "question";
+
+  const qText = document.createElement("div");
+  qText.className = "q-text";
+  qText.innerHTML = <strong>Q${qi + 1}:</strong> ${item.q};
+  qDiv.appendChild(qText);
+
+  let locked = false;
+
+  item.options.forEach((opt, oi) => {
+    const btn = document.createElement("div");
+    btn.className = "option";
+    btn.textContent = opt;
+
+    btn.onclick = () => {
+      if(locked) return;
+      locked = true;
+      userAnswers[qi] = oi;
+
+      const allBtns = btn.parentElement.querySelectorAll(".option");
+      allBtns[item.answer].style.background="#d4edda";
+      allBtns[item.answer].style.borderColor="#3c763d";
+      allBtns[item.answer].style.color="#155724";
+      allBtns[item.answer].style.fontWeight="bold";
+
+      if(oi !== item.answer){
+        btn.style.background="#f8d7da";
+        btn.style.borderColor="#721c24";
+        btn.style.color="#721c24";
+        btn.style.fontWeight="bold";
+      }
+
+      allBtns.forEach(b=>b.style.cursor="default");
+    };
+
+    qDiv.appendChild(btn);
+  });
+
+  box.appendChild(qDiv);
+});
+
+// ==================== END EXAM ====================
+function endExam(){
+  clearInterval(timerInterval);
+  let score = 0;
+  QUESTIONS.forEach((q,i)=>{
+    if(userAnswers[i]===q.answer) score++;
+  });
+  document.getElementById('score-box').style.display="block";
+  document.getElementById('score-box').innerHTML=<h3>Exam Finished!</h3><p>Your Score: ${score} / ${QUESTIONS.length}</p>;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+document.getElementById('end-btn').onclick = endExam;
+</script></body>
+</html>
